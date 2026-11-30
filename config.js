@@ -12,12 +12,12 @@ const CONFIG = {
     // Leave as "" to display the timeless quote banner until you add a date.
     relationshipStartDate: "",
 
-    // Photos (Place your photos inside the images/ folder using these filenames)
+    // Photos (Stored inside the images/ folder)
     photos: {
         hero: {
             src: "images/us-hero.jpg",
-            alt: "Soud and Aaliyah together",
-            caption: "My favorite place is right beside you.",
+            alt: "Soud and Aaliyah smiling together",
+            caption: "My favorite smiles, side by side.",
             placeholderLabel: "Our Favorite Couple Photo"
         },
         partner: {
@@ -27,8 +27,13 @@ const CONFIG = {
         },
         you: {
             src: "images/soud.jpg",
-            alt: "Soud",
+            alt: "Soud blowing a kiss",
             placeholderLabel: "Soud's Portrait"
+        },
+        rapunzel: {
+            src: "images/rapunzel-aaliyah.jpg",
+            alt: "Aaliyah holding up a photo of Rapunzel from Tangled",
+            placeholderLabel: "My Rapunzel"
         }
     },
 
@@ -45,42 +50,52 @@ const CONFIG = {
         partnerRole: "My heart, my calm, and my favorite person in the world",
         partnerPopup: "Aaliyah, you are effortlessly beautiful inside and out. 💕",
         youRole: "Forever yours, every single day",
-        youPopup: "Being yours is the easiest and best part of my life. 💖"
+        youPopup: "Sending you all my love, every single day. 💖"
     },
 
-    // Photo Memory Cards (Place memory-1.jpg through memory-4.jpg in images/)
+    // Tangled / Rapunzel Section
+    tangled: {
+        kicker: "My Favorite Movie, My Favorite Girl",
+        title: "My Rapunzel in My Tangled World",
+        quote: "\"And at last I see the light.\"",
+        message: "Tangled has always been my favorite movie, and being with you feels just like that lantern scene. You are my Rapunzel in my tangled world, the warmth and light that makes everything fall into place.",
+        buttonText: "Release a Lantern 🏮",
+        toastMessage: "You are my new dream, Aaliyah ✨🏮"
+    },
+
+    // Photo Memory Cards
     memories: [
         {
             src: "images/memory-1.jpg",
-            alt: "Where our story began",
-            tag: "Chapter One",
-            title: "Where It All Began",
-            caption: "From the very first moment, talking with you felt effortless, like my heart already recognized you.",
-            reaction: "I still smile thinking about when we first started talking. 💫"
+            alt: "Soud and Aaliyah sitting on the grass making funny faces",
+            tag: "Outdoors Together",
+            title: "Sunny Grass & Silly Faces",
+            caption: "Sitting out on the grass together, matching caps, sunglasses, and making our favorite silly faces.",
+            reaction: "Even the simplest afternoon feels unforgettable with you. ☀️💕"
         },
         {
             src: "images/memory-2.jpg",
-            alt: "A favorite moment together",
-            tag: "Favorite Moment",
-            title: "Us, At Our Best",
-            caption: "No matter where we go, the best part of any day is simply having you right next to me.",
-            reaction: "Every photo with you becomes my favorite one. 💕"
+            alt: "Soud and Aaliyah standing together by a waterfall and stream",
+            tag: "Waterfall Day",
+            title: "By the Waterfall",
+            caption: "Standing together by the water with the waterfall behind us, holding you close with nature all around.",
+            reaction: "Adventures are always better when you are right beside me. 🌿✨"
         },
         {
             src: "images/memory-3.jpg",
-            alt: "Aaliyah smiling",
-            tag: "Everyday Magic",
-            title: "Your Smile & Laugh",
-            caption: "That smile of yours has a way of turning an ordinary day into something I never want to end.",
-            reaction: "Your smile is my favorite view in the entire world. ✨"
+            alt: "Aaliyah smiling at a cafe resting her chin on her hand",
+            tag: "Cafe Evening",
+            title: "My Favorite View",
+            caption: "Sitting across from you at the cafe, smiling at how effortlessly cute you look without even trying.",
+            reaction: "Your smile across the table steals my attention every time. ☕💖"
         },
         {
             src: "images/memory-4.jpg",
-            alt: "A cozy memory together",
-            tag: "Just Us",
-            title: "Late Nights & Quiet Peace",
-            caption: "The endless conversations, the inside jokes, and the quiet comfort of just being ourselves together.",
-            reaction: "With you, even the simplest nights feel unforgettable. 🌙"
+            alt: "Soud and Aaliyah taking a cozy selfie wearing face masks",
+            tag: "Cozy Nights",
+            title: "Face Masks & Pure Joy",
+            caption: "Late-night skincare, goofy faces, and the quiet comfort of being completely ourselves together.",
+            reaction: "Nobody else I would rather be goofy with. 🌙💕"
         }
     ],
 
@@ -102,9 +117,9 @@ const CONFIG = {
             description: "Around you, life slows down. You feel like home no matter how busy the day is."
         },
         {
-            icon: "🌟",
-            title: "How You Inspire Me",
-            description: "You make me want to dream bigger, love deeper, and be my best self every day."
+            icon: "🏮",
+            title: "My Rapunzel Glow",
+            description: "Just like my favorite movie, you bring light, magic, and color into my tangled world."
         }
     ],
 
@@ -135,8 +150,8 @@ const CONFIG = {
         greeting: "My Dearest Aaliyah,",
         paragraphs: [
             "I wanted to put together a little space that belongs just to the two of us, somewhere you can open anytime to be reminded of how deeply you are loved.",
-            "Every conversation, every laugh, and every quiet moment with you means more to me than I can ever fit into words. You are my peace, my favorite person, and the brightest part of my days.",
-            "Thank you for being you, for sharing your heart with me, and for making life feel so much sweeter just by being in it."
+            "Every adventure, every cafe evening, every goofy selfie, and every quiet moment with you means more to me than I can ever fit into words. You are my Rapunzel in my tangled world, my peace, and my favorite person.",
+            "Thank you for being you, for sharing your heart with me, and for making life feel so much brighter just by being in it."
         ],
         closing: "Forever yours,",
         signature: "Soud",

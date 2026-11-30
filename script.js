@@ -71,12 +71,18 @@ document.addEventListener("DOMContentLoaded", () => {
         setText("letterClosing", cfg.loveLetter?.closing);
         setText("letterSignature", cfg.loveLetter?.signature || cfg.yourName);
 
+        setText("tangledKicker", cfg.tangled?.kicker);
+        setText("tangledTitle", cfg.tangled?.title);
+        setText("tangledQuote", cfg.tangled?.quote);
+        setText("tangledMessage", cfg.tangled?.message);
+        setText("lanternButton", cfg.tangled?.buttonText);
+
         setText(
             "footerText",
             `Made with all my love for ${cfg.partnerName || "Aaliyah"}, from ${cfg.yourName || "Soud"} ❤️`
         );
 
-        // Bind hero and portrait photos
+        // Bind hero, portrait, and Tangled photos
         bindPhotoFrame(
             document.querySelector('[data-photo-key="hero"]'),
             document.getElementById("heroPhoto"),
@@ -97,6 +103,13 @@ document.addEventListener("DOMContentLoaded", () => {
             cfg.photos?.you?.src,
             cfg.photos?.you?.alt,
             cfg.photos?.you?.placeholderLabel
+        );
+        bindPhotoFrame(
+            document.querySelector('[data-photo-key="rapunzel"]'),
+            document.getElementById("rapunzelPhoto"),
+            cfg.photos?.rapunzel?.src,
+            cfg.photos?.rapunzel?.alt,
+            cfg.photos?.rapunzel?.placeholderLabel
         );
 
         // Render memories
@@ -298,6 +311,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("youCard")?.addEventListener("click", () => {
         showToast(cfg.characters?.youPopup || "Forever grateful for you. ❤️");
         spawnParticles(["❤️", "✨", "💫"], 10);
+    });
+
+    // 5b. Tangled Lantern Release
+    document.getElementById("lanternButton")?.addEventListener("click", () => {
+        showToast(cfg.tangled?.toastMessage || "You are my new dream, Aaliyah ✨🏮");
+        spawnParticles(["🏮", "✨", "🌟", "💛"], 16);
     });
 
     // 6. Kiss Counter
