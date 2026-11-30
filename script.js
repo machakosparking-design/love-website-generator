@@ -83,12 +83,18 @@ document.addEventListener("DOMContentLoaded", () => {
         setText("tangledMessage", cfg.tangled?.message);
         setText("lanternButton", cfg.tangled?.buttonText);
 
+        setText("youngerKicker", cfg.youngerMe?.kicker);
+        setText("youngerTitle", cfg.youngerMe?.title);
+        setText("youngerQuote", cfg.youngerMe?.quote);
+        setText("youngerPhotoCaption", cfg.photos?.younger?.caption);
+        setText("youngerButton", cfg.youngerMe?.buttonText);
+
         setText(
             "footerText",
             `Made with all my love for ${cfg.partnerName || "Aliyaah"}, from ${cfg.yourName || "Soud"} ❤️`
         );
 
-        // Bind hero, portrait, and Tangled photos
+        // Bind hero, portrait, Tangled, and childhood photos
         bindPhotoFrame(
             document.querySelector('[data-photo-key="hero"]'),
             document.getElementById("heroPhoto"),
@@ -117,6 +123,24 @@ document.addEventListener("DOMContentLoaded", () => {
             cfg.photos?.rapunzel?.alt,
             cfg.photos?.rapunzel?.placeholderLabel
         );
+        bindPhotoFrame(
+            document.querySelector('[data-photo-key="younger"]'),
+            document.getElementById("youngerPhoto"),
+            cfg.photos?.younger?.src,
+            cfg.photos?.younger?.alt,
+            cfg.photos?.younger?.placeholderLabel
+        );
+
+        // Render younger me paragraphs
+        const youngerBody = document.getElementById("youngerBody");
+        if (youngerBody && Array.isArray(cfg.youngerMe?.paragraphs)) {
+            youngerBody.innerHTML = "";
+            cfg.youngerMe.paragraphs.forEach((text) => {
+                const p = document.createElement("p");
+                p.textContent = text;
+                youngerBody.appendChild(p);
+            });
+        }
 
         // Render memories
         renderMemories(cfg.memories || []);
@@ -192,6 +216,9 @@ document.addEventListener("DOMContentLoaded", () => {
             frame.className = "photo-frame awaiting-photo";
 
             const img = document.createElement("img");
+            if (memory.objectPosition) {
+                img.style.objectPosition = memory.objectPosition;
+            }
             const placeholder = document.createElement("div");
             placeholder.className = "photo-placeholder";
 
@@ -495,6 +522,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("lanternButton")?.addEventListener("click", () => {
         showToast(cfg.tangled?.toastMessage || "You are my new dream, Aliyaah ✨");
         releaseSkyLanterns(24);
+    });
+
+    // 5c. Younger Me Interaction
+    document.getElementById("youngerButton")?.addEventListener("click", () => {
+        showToast(cfg.youngerMe?.toastMessage || "Little Soud says: Take good care of Aliyaah, big me 🥰❤️");
+        spawnParticles(["🎂", "💕", "✨", "❤️"], 12);
     });
 
     // 6. Kiss Counter

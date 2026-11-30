@@ -34,6 +34,12 @@ const CONFIG = {
             src: "images/rapunzel-aliyaah.jpg",
             alt: "Aliyaah holding up a photo of Rapunzel from Tangled",
             placeholderLabel: "My Rapunzel"
+        },
+        younger: {
+            src: "images/younger-soud.jpg",
+            alt: "Younger Soud wearing a birthday hat enjoying cake",
+            caption: "Little me had no idea how lucky he would one day get.",
+            placeholderLabel: "Younger Soud"
         }
     },
 
@@ -75,10 +81,11 @@ const CONFIG = {
         },
         {
             src: "images/memory-2.jpg",
-            alt: "Soud and Aliyaah standing together by a waterfall and stream",
+            alt: "Soud and Aliyaah sitting together on a rock in front of a waterfall",
+            objectPosition: "center 48%",
             tag: "Waterfall Day",
             title: "By the Waterfall",
-            caption: "Standing together by the water with the waterfall behind us, holding you close with nature all around.",
+            caption: "Sitting together on the rock in front of the roaring waterfall, soaking in the adventure and the view.",
             reaction: "Adventures are always better when you are right beside me. 🌿✨"
         },
         {
@@ -122,6 +129,19 @@ const CONFIG = {
             description: "Just like my favorite movie, you bring light, magic, and color into my tangled world."
         }
     ],
+
+    // Younger Me Section
+    youngerMe: {
+        kicker: "If Little Me Could See Us Now",
+        title: "Younger Me Is Glad I Found You",
+        quote: "\"Every step of growing up was leading me straight to you.\"",
+        paragraphs: [
+            "Look at little me right here, completely lost in birthday cake without a clue about what the future held. He had no idea that one day, after all the twists and turns of growing up, he would be lucky enough to find someone like you.",
+            "If younger me could meet you today, Aliyaah, he would smile so wide knowing that you are the person who brings me peace, makes me laugh, and feels like home. Younger me is endlessly glad I found you."
+        ],
+        buttonText: "Send a Smile to Little Soud 🎂",
+        toastMessage: "Little Soud says: Take good care of Aliyaah, big me 🥰❤️"
+    },
 
     // Love Meter
     loveMeter: {
