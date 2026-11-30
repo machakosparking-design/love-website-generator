@@ -137,10 +137,10 @@ const CONFIG = {
         quote: "\"Every step of growing up was leading me straight to you.\"",
         paragraphs: [
             "Look at little me right here, completely lost in birthday cake without a clue about what the future held. He had no idea that one day, after all the twists and turns of growing up, he would be lucky enough to find someone like you.",
-            "If younger me could meet you today, Aliyaah, he would smile so wide knowing that you are the person who brings me peace, makes me laugh, and feels like home. Younger me is endlessly glad I found you."
+            "If younger me could meet you today,he would smile so wide knowing that you are the person who brings me peace, makes me laugh, and feels like home. Younger me is endlessly glad I found you."
         ],
         buttonText: "Send a Smile to Little Soud 🎂",
-        toastMessage: "Little Soud says: Take good care of Aliyaah, big me 🥰❤️"
+        toastMessage: "Little Soud says: Take good care of Aliyaah,❤️"
     },
 
     // Love Meter
