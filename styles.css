@@ -664,6 +664,75 @@ main {
     box-shadow: 0 14px 32px rgba(245, 199, 107, 0.46);
 }
 
+/* Real Floating Tangled Sky Lanterns */
+.lantern-sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 350;
+    overflow: hidden;
+    transition: background 0.8s ease;
+}
+
+.lantern-sky.active {
+    background: radial-gradient(circle at 50% 85%, rgba(255, 185, 76, 0.14), rgba(32, 16, 48, 0.22) 70%);
+}
+
+.sky-lantern {
+    position: absolute;
+    bottom: -160px;
+    left: 0;
+    width: var(--lantern-size, 56px);
+    height: auto;
+    opacity: 0;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 0 14px rgba(255, 186, 66, 0.72)) drop-shadow(0 0 32px rgba(255, 138, 36, 0.45));
+    animation: riseLantern var(--rise-duration, 10s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--rise-delay, 0s) forwards;
+}
+
+.sky-lantern svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sky-lantern .lantern-flame {
+    transform-origin: center bottom;
+    animation: flickerFlame 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes riseLantern {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(var(--tilt-start, -2deg)) scale(var(--lantern-scale, 1));
+        opacity: 0;
+    }
+    8% {
+        opacity: var(--lantern-opacity, 0.95);
+    }
+    35% {
+        transform: translate3d(calc(var(--drift-x, 24px) * 0.45), -40vh, 0) rotate(var(--tilt-mid, 2.5deg)) scale(var(--lantern-scale, 1));
+    }
+    70% {
+        transform: translate3d(calc(var(--drift-x, 24px) * -0.35), -82vh, 0) rotate(var(--tilt-start, -2deg)) scale(var(--lantern-scale, 1));
+        opacity: var(--lantern-opacity, 0.95);
+    }
+    100% {
+        transform: translate3d(var(--drift-x, 24px), -125vh, 0) rotate(var(--tilt-end, 3deg)) scale(calc(var(--lantern-scale, 1) * 0.88));
+        opacity: 0;
+    }
+}
+
+@keyframes flickerFlame {
+    0% {
+        opacity: 0.82;
+        transform: scaleY(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1.08);
+    }
+}
+
 /* Memories Gallery */
 .memories-grid {
     display: grid;

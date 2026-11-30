@@ -59,8 +59,8 @@ const CONFIG = {
         title: "My Rapunzel in My Tangled World",
         quote: "\"And at last I see the light.\"",
         message: "Tangled has always been my favorite movie, and being with you feels just like that lantern scene. You are my Rapunzel in my tangled world, the warmth and light that makes everything fall into place.",
-        buttonText: "Release a Lantern 🏮",
-        toastMessage: "You are my new dream, Aliyaah ✨🏮"
+        buttonText: "Release Lanterns ✨",
+        toastMessage: "You are my new dream, Aliyaah ✨"
     },
 
     // Photo Memory Cards

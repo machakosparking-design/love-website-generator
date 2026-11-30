@@ -345,10 +345,156 @@ document.addEventListener("DOMContentLoaded", () => {
         spawnParticles(["❤️", "✨", "💫"], 10);
     });
 
-    // 5b. Tangled Lantern Release
+    // 5b. Real Tangled Sky Lanterns Release
+    const lanternSky = document.getElementById("lanternSky");
+    let lanternCounter = 0;
+    let skyGlowTimer = null;
+
+    function createSkyLanternElement(index) {
+        const lantern = document.createElement("div");
+        lantern.className = "sky-lantern";
+
+        const uid = `lantern-${++lanternCounter}-${index}`;
+        const size = 34 + Math.random() * 44; // 34px to 78px depth range
+        const leftPct = 4 + Math.random() * 90;
+        const driftX = (Math.random() - 0.5) * 140;
+        const duration = 7.5 + Math.random() * 5.5;
+        const delay = index * 0.16 + Math.random() * 0.35;
+        const opacity = 0.78 + Math.random() * 0.22;
+        const tiltA = `${(Math.random() - 0.5) * 6}deg`;
+        const tiltB = `${(Math.random() - 0.5) * 6}deg`;
+
+        lantern.style.left = `${leftPct}%`;
+        lantern.style.setProperty("--lantern-size", `${size.toFixed(1)}px`);
+        lantern.style.setProperty("--drift-x", `${driftX.toFixed(1)}px`);
+        lantern.style.setProperty("--rise-duration", `${duration.toFixed(2)}s`);
+        lantern.style.setProperty("--rise-delay", `${delay.toFixed(2)}s`);
+        lantern.style.setProperty("--lantern-opacity", opacity.toFixed(2));
+        lantern.style.setProperty("--tilt-start", tiltA);
+        lantern.style.setProperty("--tilt-mid", tiltB);
+        lantern.style.setProperty("--tilt-end", tiltA);
+
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 80 112");
+
+        const defs = document.createElementNS(ns, "defs");
+
+        const bodyGrad = document.createElementNS(ns, "linearGradient");
+        bodyGrad.setAttribute("id", `${uid}-body`);
+        bodyGrad.setAttribute("x1", "0%");
+        bodyGrad.setAttribute("y1", "0%");
+        bodyGrad.setAttribute("x2", "0%");
+        bodyGrad.setAttribute("y2", "100%");
+        [
+            ["0%", "#c95b12"],
+            ["42%", "#f19329"],
+            ["78%", "#ffcf5c"],
+            ["100%", "#fff4b8"]
+        ].forEach(([offset, color]) => {
+            const stop = document.createElementNS(ns, "stop");
+            stop.setAttribute("offset", offset);
+            stop.setAttribute("stop-color", color);
+            bodyGrad.appendChild(stop);
+        });
+
+        const glowGrad = document.createElementNS(ns, "radialGradient");
+        glowGrad.setAttribute("id", `${uid}-glow`);
+        glowGrad.setAttribute("cx", "50%");
+        glowGrad.setAttribute("cy", "82%");
+        glowGrad.setAttribute("r", "55%");
+        [
+            ["0%", "#ffffff", "0.95"],
+            ["38%", "#ffe382", "0.65"],
+            ["100%", "#f59e2d", "0"]
+        ].forEach(([offset, color, stopOpacity]) => {
+            const stop = document.createElementNS(ns, "stop");
+            stop.setAttribute("offset", offset);
+            stop.setAttribute("stop-color", color);
+            stop.setAttribute("stop-opacity", stopOpacity);
+            glowGrad.appendChild(stop);
+        });
+
+        defs.append(bodyGrad, glowGrad);
+
+        // Tapered rounded sky lantern silhouette
+        const body = document.createElementNS(ns, "path");
+        body.setAttribute("d", "M16 20 C16 8, 64 8, 64 20 L70 52 C71 67, 62 84, 55 92 L25 92 C18 84, 9 67, 10 52 Z");
+        body.setAttribute("fill", `url(#${uid}-body)`);
+
+        // Soft inner candle illumination
+        const innerGlow = document.createElementNS(ns, "path");
+        innerGlow.setAttribute("d", "M16 20 C16 8, 64 8, 64 20 L70 52 C71 67, 62 84, 55 92 L25 92 C18 84, 9 67, 10 52 Z");
+        innerGlow.setAttribute("fill", `url(#${uid}-glow)`);
+
+        // Paper ribs for authentic sky lantern depth
+        const ribLeft = document.createElementNS(ns, "path");
+        ribLeft.setAttribute("d", "M30 13 C26 40, 27 68, 31 92");
+        ribLeft.setAttribute("fill", "none");
+        ribLeft.setAttribute("stroke", "rgba(154, 62, 10, 0.28)");
+        ribLeft.setAttribute("stroke-width", "1.3");
+
+        const ribRight = document.createElementNS(ns, "path");
+        ribRight.setAttribute("d", "M50 13 C54 40, 53 68, 49 92");
+        ribRight.setAttribute("fill", "none");
+        ribRight.setAttribute("stroke", "rgba(154, 62, 10, 0.28)");
+        ribRight.setAttribute("stroke-width", "1.3");
+
+        // Bottom rim opening
+        const rim = document.createElementNS(ns, "ellipse");
+        rim.setAttribute("cx", "40");
+        rim.setAttribute("cy", "92");
+        rim.setAttribute("rx", "15");
+        rim.setAttribute("ry", "3.5");
+        rim.setAttribute("fill", "#8c3b0b");
+
+        // Glowing flame inside bottom opening
+        const flame = document.createElementNS(ns, "ellipse");
+        flame.setAttribute("class", "lantern-flame");
+        flame.setAttribute("cx", "40");
+        flame.setAttribute("cy", "89");
+        flame.setAttribute("rx", "5.5");
+        flame.setAttribute("ry", "8");
+        flame.setAttribute("fill", "#fffbe0");
+
+        svg.append(defs, body, innerGlow, ribLeft, ribRight, rim, flame);
+        lantern.appendChild(svg);
+
+        return lantern;
+    }
+
+    function releaseSkyLanterns(count = 24) {
+        if (!lanternSky) return;
+
+        // Cap active DOM lanterns so repeated clicks stay smooth
+        while (lanternSky.children.length > 60) {
+            lanternSky.firstElementChild?.remove();
+        }
+
+        lanternSky.classList.add("active");
+        clearTimeout(skyGlowTimer);
+        skyGlowTimer = setTimeout(() => {
+            if (lanternSky.children.length === 0) {
+                lanternSky.classList.remove("active");
+            }
+        }, 18500);
+
+        for (let i = 0; i < count; i += 1) {
+            const el = createSkyLanternElement(i);
+            el.addEventListener("animationend", (e) => {
+                if (e.target !== el) return;
+                el.remove();
+                if (lanternSky.children.length === 0) {
+                    lanternSky.classList.remove("active");
+                }
+            });
+            lanternSky.appendChild(el);
+        }
+    }
+
     document.getElementById("lanternButton")?.addEventListener("click", () => {
-        showToast(cfg.tangled?.toastMessage || "You are my new dream, Aliyaah ✨🏮");
-        spawnParticles(["🏮", "✨", "🌟", "💛"], 16);
+        showToast(cfg.tangled?.toastMessage || "You are my new dream, Aliyaah ✨");
+        releaseSkyLanterns(24);
     });
 
     // 6. Kiss Counter
