@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Aaliyah ❤️</title>
+    <title>For Aliyaah ❤️</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -24,12 +24,14 @@
 
     <!-- Top Floating Navigation & Music Control -->
     <header class="top-bar">
-        <span class="brand-pill" id="coupleLabel">Soud &amp; Aaliyah</span>
+        <span class="brand-pill" id="coupleLabel">Soud &amp; Aliyaah</span>
         <div class="top-actions">
+            <a href="#our-song" class="icon-btn song-jump-btn" aria-label="Jump to Our Song"
+                title="Our Song: Sasa Hivi Refix">🎶</a>
             <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle evening theme"
                 title="Switch Day / Candlelight mode">🌙</button>
-            <button id="musicToggle" class="icon-btn" type="button" aria-label="Toggle romantic music"
-                title="Play / Pause Music">🎵</button>
+            <button id="musicToggle" class="icon-btn" type="button" aria-label="Toggle ambient melody"
+                title="Play / Pause Ambient Melody">🎵</button>
         </div>
         <audio id="bgMusic" loop preload="none"></audio>
     </header>
@@ -40,27 +42,27 @@
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="eyebrow" id="heroEyebrow">Made with love, just for you</p>
-                    <h1 class="hero-title" id="heroTitle">For Aaliyah</h1>
+                    <h1 class="hero-title" id="heroTitle">For Aliyaah</h1>
                     <p class="hero-subtitle" id="heroSubtitle">
                         You bring warmth, peace, and joy into every single day of my life.
                     </p>
                     <div class="hero-actions">
                         <a href="#us" class="primary-btn" id="heroCta">Open Our Story</a>
-                        <a href="#letter-section" class="ghost-btn">Read My Note</a>
+                        <a href="#our-song" class="ghost-btn">Play Our Song</a>
                     </div>
                 </div>
 
                 <div class="hero-frame-wrap">
                     <div class="polaroid hero-polaroid">
                         <div class="photo-frame awaiting-photo" data-photo-key="hero">
-                            <img id="heroPhoto" alt="Soud and Aaliyah together">
+                            <img id="heroPhoto" alt="Soud and Aliyaah together">
                             <div class="photo-placeholder">
                                 <span class="placeholder-icon">📸</span>
                                 <span class="placeholder-title" id="heroPlaceholderLabel">Our Favorite Couple Photo</span>
                                 <span class="placeholder-hint">Add <code>images/us-hero.jpg</code></span>
                             </div>
                         </div>
-                        <p class="polaroid-caption" id="heroPhotoCaption">My favorite place is right beside you.</p>
+                        <p class="polaroid-caption" id="heroPhotoCaption">My favorite smiles, side by side.</p>
                     </div>
                 </div>
             </div>
@@ -78,14 +80,14 @@
                 <div class="couple-showcase">
                     <button type="button" class="couple-card" id="partnerCard">
                         <div class="avatar-frame photo-frame awaiting-photo" data-photo-key="partner">
-                            <img id="partnerPhoto" alt="Aaliyah">
+                            <img id="partnerPhoto" alt="Aliyaah">
                             <div class="photo-placeholder">
                                 <span class="placeholder-icon">🌸</span>
-                                <span class="placeholder-title" id="partnerPlaceholderLabel">Aaliyah's Portrait</span>
-                                <span class="placeholder-hint">Add <code>images/aaliyah.jpg</code></span>
+                                <span class="placeholder-title" id="partnerPlaceholderLabel">Aliyaah's Portrait</span>
+                                <span class="placeholder-hint">Add <code>images/aliyaah.jpg</code></span>
                             </div>
                         </div>
-                        <h3 id="partnerName">Aaliyah 💕</h3>
+                        <h3 id="partnerName">Aliyaah 💕</h3>
                         <p id="partnerDescription">My heart, my calm, and my favorite person in the world</p>
                         <span class="tap-hint">Tap for a compliment</span>
                     </button>
@@ -140,7 +142,7 @@
                     <div class="tangled-grid">
                         <div class="tangled-photo-wrap">
                             <div class="photo-frame tangled-frame awaiting-photo" data-photo-key="rapunzel">
-                                <img id="rapunzelPhoto" alt="Aaliyah holding up a photo of Rapunzel from Tangled">
+                                <img id="rapunzelPhoto" alt="Aliyaah holding up a photo of Rapunzel from Tangled">
                                 <div class="photo-placeholder">
                                     <span class="placeholder-icon">🏮</span>
                                     <span class="placeholder-title" id="rapunzelPlaceholderLabel">My Rapunzel</span>
@@ -214,6 +216,30 @@
             </div>
         </section>
 
+        <!-- Our Song Section -->
+        <section class="section-pad" id="our-song">
+            <div class="container">
+                <div class="song-card">
+                    <div class="song-header">
+                        <span class="section-kicker" id="songKicker">Press Play</span>
+                        <h2 id="songSectionTitle">Our Song</h2>
+                        <p class="song-track-title" id="songTitle">Sasa Hivi Refix (feat. Nandy)</p>
+                        <p class="song-artist" id="songArtist">V-Be (Vijana Barubaru) feat. Nandy</p>
+                        <p class="song-note" id="songNote">Every time this song plays, it feels like us.</p>
+                    </div>
+
+                    <div id="songSpotifyContainer" class="song-embed-wrap" hidden></div>
+
+                    <div class="song-links">
+                        <a id="songSpotifyLink" href="https://open.spotify.com/track/265ao57OUk6lvIMRp3CoF6"
+                            target="_blank" rel="noopener noreferrer" class="primary-btn">Open in Spotify</a>
+                        <a id="songYoutubeLink" href="https://www.youtube.com/watch?v=XiZl3hxS-G8"
+                            target="_blank" rel="noopener noreferrer" class="ghost-btn">Play on YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Secret Envelope / Love Letter -->
         <section class="section-pad envelope-section" id="letter-section">
             <div class="container">
@@ -231,7 +257,7 @@
                     </button>
 
                     <article id="secretLetter" class="letter-card" hidden>
-                        <p class="letter-greeting" id="letterGreeting">My Dearest Aaliyah,</p>
+                        <p class="letter-greeting" id="letterGreeting">My Dearest Aliyaah,</p>
                         <div id="letterBody" class="letter-body"></div>
                         <div class="letter-signoff">
                             <p id="letterClosing">Forever yours,</p>
@@ -245,7 +271,7 @@
     </main>
 
     <footer class="site-footer">
-        <p id="footerText">Made with all my love for Aaliyah, from Soud ❤️</p>
+        <p id="footerText">Made with all my love for Aliyaah, from Soud ❤️</p>
     </footer>
 
     <!-- Lightbox Modal for Memory Photos -->

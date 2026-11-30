@@ -1,4 +1,4 @@
-// Interactive Script for Soud & Aaliyah's Love Website
+// Interactive Script for Soud & Aliyaah's Love Website
 document.addEventListener("DOMContentLoaded", () => {
     const cfg = window.CONFIG || {};
 
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setText("heroCta", cfg.hero?.ctaText);
         setText("heroPhotoCaption", cfg.photos?.hero?.caption);
 
-        setText("partnerName", `${cfg.partnerName || "Aaliyah"} 💕`);
+        setText("partnerName", `${cfg.partnerName || "Aliyaah"} 💕`);
         setText("partnerDescription", cfg.characters?.partnerRole);
         setText("yourName", `${cfg.yourName || "Soud"} ❤️`);
         setText("yourDescription", cfg.characters?.youRole);
@@ -64,6 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setText("kissTitle", cfg.kissCounter?.title);
         setText("kissButton", cfg.kissCounter?.buttonText);
+
+        setText("songKicker", cfg.song?.kicker);
+        setText("songSectionTitle", cfg.song?.sectionTitle);
+        setText("songTitle", cfg.song?.title);
+        setText("songArtist", cfg.song?.artist);
+        setText("songNote", cfg.song?.note);
 
         setText("letterSectionTitle", cfg.loveLetter?.sectionTitle);
         setText("envelopeLabel", cfg.loveLetter?.envelopeLabel);
@@ -79,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setText(
             "footerText",
-            `Made with all my love for ${cfg.partnerName || "Aaliyah"}, from ${cfg.yourName || "Soud"} ❤️`
+            `Made with all my love for ${cfg.partnerName || "Aliyaah"}, from ${cfg.yourName || "Soud"} ❤️`
         );
 
         // Bind hero, portrait, and Tangled photos
@@ -127,6 +133,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 p.textContent = text;
                 letterBody.appendChild(p);
             });
+        }
+
+        // Render Our Song section
+        const songSpotifyWrap = document.getElementById("songSpotifyContainer");
+        if (songSpotifyWrap && cfg.song?.spotifyEmbedUrl) {
+            songSpotifyWrap.innerHTML = "";
+            const iframe = document.createElement("iframe");
+            iframe.style.borderRadius = "14px";
+            iframe.src = cfg.song.spotifyEmbedUrl;
+            iframe.title = cfg.song.title || "Our Song";
+            iframe.width = "100%";
+            iframe.height = "152";
+            iframe.frameBorder = "0";
+            iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+            iframe.loading = "lazy";
+            songSpotifyWrap.appendChild(iframe);
+            songSpotifyWrap.hidden = false;
+        }
+
+        const spotifyLink = document.getElementById("songSpotifyLink");
+        if (spotifyLink && cfg.song?.spotifyUrl) {
+            spotifyLink.href = cfg.song.spotifyUrl;
+        }
+        const youtubeLink = document.getElementById("songYoutubeLink");
+        if (youtubeLink && cfg.song?.youtubeUrl) {
+            youtubeLink.href = cfg.song.youtubeUrl;
         }
 
         // Optional Spotify embed inside letter
@@ -315,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 5b. Tangled Lantern Release
     document.getElementById("lanternButton")?.addEventListener("click", () => {
-        showToast(cfg.tangled?.toastMessage || "You are my new dream, Aaliyah ✨🏮");
+        showToast(cfg.tangled?.toastMessage || "You are my new dream, Aliyaah ✨🏮");
         spawnParticles(["🏮", "✨", "🌟", "💛"], 16);
     });
 

@@ -1,12 +1,12 @@
-// Personalized Love Website Configuration for Soud & Aaliyah
+// Personalized Love Website Configuration for Soud & Aliyaah
 // Edit any text, dates, or image paths here to customize the site.
 
 const CONFIG = {
     // Names
-    partnerName: "Aaliyah",
+    partnerName: "Aliyaah",
     yourName: "Soud", // Change to "Sud" if you prefer that spelling
-    coupleLabel: "Soud & Aaliyah",
-    pageTitle: "For Aaliyah ❤️",
+    coupleLabel: "Soud & Aliyaah",
+    pageTitle: "For Aliyaah ❤️",
 
     // Optional: Set your anniversary or the date you met (e.g. "2025-05-14T00:00:00")
     // Leave as "" to display the timeless quote banner until you add a date.
@@ -16,14 +16,14 @@ const CONFIG = {
     photos: {
         hero: {
             src: "images/us-hero.jpg",
-            alt: "Soud and Aaliyah smiling together",
+            alt: "Soud and Aliyaah smiling together",
             caption: "My favorite smiles, side by side.",
             placeholderLabel: "Our Favorite Couple Photo"
         },
         partner: {
-            src: "images/aaliyah.jpg",
-            alt: "Aaliyah",
-            placeholderLabel: "Aaliyah's Portrait"
+            src: "images/aliyaah.jpg",
+            alt: "Aliyaah",
+            placeholderLabel: "Aliyaah's Portrait"
         },
         you: {
             src: "images/soud.jpg",
@@ -31,8 +31,8 @@ const CONFIG = {
             placeholderLabel: "Soud's Portrait"
         },
         rapunzel: {
-            src: "images/rapunzel-aaliyah.jpg",
-            alt: "Aaliyah holding up a photo of Rapunzel from Tangled",
+            src: "images/rapunzel-aliyaah.jpg",
+            alt: "Aliyaah holding up a photo of Rapunzel from Tangled",
             placeholderLabel: "My Rapunzel"
         }
     },
@@ -40,7 +40,7 @@ const CONFIG = {
     // Hero Section
     hero: {
         eyebrow: "Made with love, just for you",
-        title: "For Aaliyah",
+        title: "For Aliyaah",
         subtitle: "You bring warmth, peace, and joy into every single day of my life.",
         ctaText: "Open Our Story"
     },
@@ -48,7 +48,7 @@ const CONFIG = {
     // Couple Showcase Messages
     characters: {
         partnerRole: "My heart, my calm, and my favorite person in the world",
-        partnerPopup: "Aaliyah, you are effortlessly beautiful inside and out. 💕",
+        partnerPopup: "Aliyaah, you are effortlessly beautiful inside and out. 💕",
         youRole: "Forever yours, every single day",
         youPopup: "Sending you all my love, every single day. 💖"
     },
@@ -60,14 +60,14 @@ const CONFIG = {
         quote: "\"And at last I see the light.\"",
         message: "Tangled has always been my favorite movie, and being with you feels just like that lantern scene. You are my Rapunzel in my tangled world, the warmth and light that makes everything fall into place.",
         buttonText: "Release a Lantern 🏮",
-        toastMessage: "You are my new dream, Aaliyah ✨🏮"
+        toastMessage: "You are my new dream, Aliyaah ✨🏮"
     },
 
     // Photo Memory Cards
     memories: [
         {
             src: "images/memory-1.jpg",
-            alt: "Soud and Aaliyah sitting on the grass making funny faces",
+            alt: "Soud and Aliyaah sitting on the grass making funny faces",
             tag: "Outdoors Together",
             title: "Sunny Grass & Silly Faces",
             caption: "Sitting out on the grass together, matching caps, sunglasses, and making our favorite silly faces.",
@@ -75,7 +75,7 @@ const CONFIG = {
         },
         {
             src: "images/memory-2.jpg",
-            alt: "Soud and Aaliyah standing together by a waterfall and stream",
+            alt: "Soud and Aliyaah standing together by a waterfall and stream",
             tag: "Waterfall Day",
             title: "By the Waterfall",
             caption: "Standing together by the water with the waterfall behind us, holding you close with nature all around.",
@@ -83,7 +83,7 @@ const CONFIG = {
         },
         {
             src: "images/memory-3.jpg",
-            alt: "Aaliyah smiling at a cafe resting her chin on her hand",
+            alt: "Aliyaah smiling at a cafe resting her chin on her hand",
             tag: "Cafe Evening",
             title: "My Favorite View",
             caption: "Sitting across from you at the cafe, smiling at how effortlessly cute you look without even trying.",
@@ -91,7 +91,7 @@ const CONFIG = {
         },
         {
             src: "images/memory-4.jpg",
-            alt: "Soud and Aaliyah taking a cozy selfie wearing face masks",
+            alt: "Soud and Aliyaah taking a cozy selfie wearing face masks",
             tag: "Cozy Nights",
             title: "Face Masks & Pure Joy",
             caption: "Late-night skincare, goofy faces, and the quiet comfort of being completely ourselves together.",
@@ -135,7 +135,7 @@ const CONFIG = {
         title: "Virtual Kisses For You",
         buttonText: "Send a Kiss 💋",
         milestones: {
-            5: "5 kisses! Hope that made you smile, Aaliyah 🥰",
+            5: "5 kisses! Hope that made you smile, Aliyaah 🥰",
             10: "10 kisses! Sending a huge hug right behind them 💕",
             25: "25 kisses! You have my whole heart 💖",
             50: "50 kisses! Still nowhere near enough for you 💘",
@@ -143,11 +143,23 @@ const CONFIG = {
         }
     },
 
+    // Our Song Section
+    song: {
+        kicker: "Press Play",
+        sectionTitle: "Our Song",
+        title: "Sasa Hivi Refix (feat. Nandy)",
+        artist: "V-Be (Vijana Barubaru) feat. Nandy",
+        note: "Every time this song plays, it feels like us.",
+        spotifyEmbedUrl: "https://open.spotify.com/embed/track/265ao57OUk6lvIMRp3CoF6?utm_source=generator",
+        spotifyUrl: "https://open.spotify.com/track/265ao57OUk6lvIMRp3CoF6",
+        youtubeUrl: "https://www.youtube.com/watch?v=XiZl3hxS-G8"
+    },
+
     // Secret Love Letter
     loveLetter: {
         sectionTitle: "One Last Note From My Heart",
         envelopeLabel: "Tap to Open Your Letter",
-        greeting: "My Dearest Aaliyah,",
+        greeting: "My Dearest Aliyaah,",
         paragraphs: [
             "I wanted to put together a little space that belongs just to the two of us, somewhere you can open anytime to be reminded of how deeply you are loved.",
             "Every adventure, every cafe evening, every goofy selfie, and every quiet moment with you means more to me than I can ever fit into words. You are my Rapunzel in my tangled world, my peace, and my favorite person.",
@@ -155,11 +167,10 @@ const CONFIG = {
         ],
         closing: "Forever yours,",
         signature: "Soud",
-        // Optional: Paste a Spotify embed URL (e.g. "https://open.spotify.com/embed/track/...")
         spotifyEmbedUrl: ""
     },
 
-    // Background Music
+    // Background Music Button
     music: {
         // Optional: Add your MP3 at audio/our-song.mp3 and set localSrc to "audio/our-song.mp3"
         localSrc: "",

@@ -1,4 +1,4 @@
-/* Romantic Editorial Theme for Soud & Aaliyah */
+/* Romantic Editorial Theme for Soud & Aliyaah */
 :root {
     --bg-primary: #fff8f9;
     --bg-secondary: #fdf0f3;
@@ -170,6 +170,8 @@ button {
     backdrop-filter: blur(12px);
     cursor: pointer;
     font-size: 1.15rem;
+    text-decoration: none;
+    color: inherit;
     display: grid;
     place-items: center;
     box-shadow: var(--shadow-card);
@@ -865,6 +867,60 @@ main {
         transform: translateY(-90px) scale(1.25);
         opacity: 0;
     }
+}
+
+/* Our Song Section */
+.song-card {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 2.6rem 2.2rem;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.song-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    color: var(--rose-deep);
+    margin-bottom: 0.45rem;
+}
+
+.song-track-title {
+    font-family: var(--font-script);
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    color: var(--rose);
+    line-height: 1.2;
+}
+
+.song-artist {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.song-note {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-top: 0.55rem;
+}
+
+.song-embed-wrap {
+    margin: 1.6rem 0;
+}
+
+.song-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.2rem;
 }
 
 /* Secret Envelope / Love Letter */
