@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setText(
             "footerText",
-            `Made with all my love for ${cfg.partnerName || "Aaliyah"} ❤️ — ${cfg.yourName || "Soud"}`
+            `Made with all my love for ${cfg.partnerName || "Aaliyah"}, from ${cfg.yourName || "Soud"} ❤️`
         );
 
         // Bind hero and portrait photos

@@ -1,4 +1,4 @@
-# For Aaliyah ❤️ — Soud & Aaliyah
+# For Aaliyah ❤️ (Soud & Aaliyah)
 
 A personalized romantic website built for **Aaliyah** from **Soud**, customized on the `main` branch of `machakosparking-design/love-website-generator`.
 
@@ -18,10 +18,10 @@ A personalized romantic website built for **Aaliyah** from **Soud**, customized 
 
 Place your photos inside `images/` with these names (or adjust the paths in `config.js`):
 
-- `images/us-hero.jpg` — Favorite couple photo together
-- `images/aaliyah.jpg` — Solo photo of Aaliyah
-- `images/soud.jpg` — Solo photo of Soud
-- `images/memory-1.jpg` to `images/memory-4.jpg` — 4 memory photos
+- `images/us-hero.jpg`: Favorite couple photo together
+- `images/aaliyah.jpg`: Solo photo of Aaliyah
+- `images/soud.jpg`: Solo photo of Soud
+- `images/memory-1.jpg` to `images/memory-4.jpg`: 4 memory photos
 
 ## Preview Locally
 

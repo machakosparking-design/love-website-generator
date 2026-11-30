@@ -55,7 +55,7 @@ const CONFIG = {
             alt: "Where our story began",
             tag: "Chapter One",
             title: "Where It All Began",
-            caption: "From the very first moment, talking with you felt effortless — like my heart already recognized you.",
+            caption: "From the very first moment, talking with you felt effortless, like my heart already recognized you.",
             reaction: "I still smile thinking about when we first started talking. 💫"
         },
         {
@@ -134,7 +134,7 @@ const CONFIG = {
         envelopeLabel: "Tap to Open Your Letter",
         greeting: "My Dearest Aaliyah,",
         paragraphs: [
-            "I wanted to put together a little space that belongs just to the two of us — something you can open anytime and be reminded of how deeply you are loved.",
+            "I wanted to put together a little space that belongs just to the two of us, somewhere you can open anytime to be reminded of how deeply you are loved.",
             "Every conversation, every laugh, and every quiet moment with you means more to me than I can ever fit into words. You are my peace, my favorite person, and the brightest part of my days.",
             "Thank you for being you, for sharing your heart with me, and for making life feel so much sweeter just by being in it."
         ],
