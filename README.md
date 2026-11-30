@@ -1,190 +1,32 @@
-# 💕 Love Website Generator
+# For Aaliyah ❤️ — Soud & Aaliyah
 
-A beautiful, customizable love website generator that creates romantic websites for couples. Perfect for anniversaries, Valentine's Day, or just to show your love!
+A personalized romantic website built for **Aaliyah** from **Soud**, customized on the `main` branch of `machakosparking-design/love-website-generator`.
 
-![Love Website Generator](https://img.shields.io/badge/Love-Website%20Generator-pink?style=for-the-badge&logo=heart)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)
+## Features
 
-## ✨ Features
+- **Editorial Romantic Design**: Warm blush & rose-gold aesthetic with optional **Candlelight (dark) mode**
+- **Hero Couple Spotlight**: Polaroid-style couple photo centerpiece
+- **The Two of Us**: Interactive portrait cards for Aaliyah and Soud with tap compliments
+- **Our Time Together**: Configurable relationship counter (`relationshipStartDate` in `config.js`)
+- **Memory Gallery + Lightbox**: 4 interactive photo memory cards with full-screen modal view
+- **Why I Love You**: Personalized love reasons grid
+- **Interactive Love Meter & Virtual Kisses**: Animated `∞%` love meter and milestone kiss counter
+- **Sealed Love Letter**: Clickable wax-seal envelope revealing a heartfelt letter (plus optional Spotify embed)
+- **Background Music**: Supports `audio/our-song.mp3` with a soft Web Audio ambient melody fallback
 
-- 💖 **Beautiful Design**: Elegant, romantic design with floating hearts and animations
-- 🎵 **Background Music**: Optional romantic background music
-- 💋 **Interactive Elements**: Kiss counter, love meter, and interactive memory cards
-- 📱 **Responsive**: Works perfectly on desktop, tablet, and mobile devices
-- 🎨 **Customizable**: Easy to personalize with your partner's name and messages
-- 🌟 **Special Effects**: Heart bursts, sparkles, and romantic animations
-- 💝 **Love Notes**: Hidden love messages that appear on click
-- 🎮 **Mini Games**: Fun interactive elements to engage your partner
+## Adding Your Photos
 
-## 🚀 Quick Start
+Place your photos inside `images/` with these names (or adjust the paths in `config.js`):
 
-1. **Download or Clone** this repository
-2. **Open** `config.js` and customize it with your information
-3. **Open** `index.html` in your web browser
-4. **Share** the love with your partner! 💕
+- `images/us-hero.jpg` — Favorite couple photo together
+- `images/aaliyah.jpg` — Solo photo of Aaliyah
+- `images/soud.jpg` — Solo photo of Soud
+- `images/memory-1.jpg` to `images/memory-4.jpg` — 4 memory photos
 
-## 📝 Customization
+## Preview Locally
 
-### Basic Setup
+Open `index.html` directly in a browser, or run:
 
-Edit the `config.js` file to personalize your love website:
-
-```javascript
-const CONFIG = {
-    // Your partner's name (will be used throughout the website)
-    partnerName: "Your Love's Name",
-    
-    // Your name (optional, for signature)
-    yourName: "Your Name",
-    
-    // Custom messages
-    messages: {
-        subtitle: "you light up my world in ways words can't express ✨",
-        loveNote: "your personalized love message here...",
-        // ... more customizable messages
-    }
-};
+```bash
+python -m http.server 8000
 ```
-
-### What You Can Customize
-
-- **Names**: Partner's name and your name
-- **Messages**: Love notes, special messages, and descriptions
-- **Memories**: Customize memory descriptions and messages
-- **Character Descriptions**: Personalize how you describe each other
-- **Kiss Messages**: Special messages for different kiss counts
-- **Interactive Messages**: Messages that appear when clicking characters
-
-## 🎨 Features Overview
-
-### 💕 Interactive Love Section
-- Click the love button to reveal a hidden love note
-- Beautiful heart burst animation
-- Customizable love message
-
-### 🎮 Kiss Counter Game
-- Send virtual kisses to your partner
-- Special messages at 10, 50, and 100 kisses
-- Animated kiss effects
-
-### 💫 Memory Gallery
-- Three interactive memory cards
-- Click to see special effects and messages
-- Customizable memory descriptions
-
-### ❤️ Love Meter
-- Shows infinite love (∞%)
-- Animated love meter
-- Beautiful gradient design
-
-### 🎵 Background Music
-- Optional romantic background music
-- Music toggle button
-- Multiple audio sources for compatibility
-
-## 🛠️ Technical Details
-
-### Built With
-- **HTML5**: Semantic markup and modern features
-- **CSS3**: Beautiful animations, gradients, and responsive design
-- **JavaScript**: Interactive features and dynamic content
-- **Google Fonts**: Elegant typography (Great Vibes, Cormorant Garamond, etc.)
-
-### Browser Support
-- ✅ Chrome (recommended)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ✅ Mobile browsers
-
-### Performance
-- Optimized animations with `will-change` property
-- Efficient event handling
-- Minimal dependencies
-- Fast loading times
-
-## 📱 Mobile Optimization
-
-The website is fully responsive and optimized for mobile devices:
-- Touch-friendly buttons and interactions
-- Optimized animations for mobile performance
-- Responsive typography and layouts
-- Mobile-specific CSS optimizations
-
-## 🎯 Use Cases
-
-Perfect for:
-- **Anniversaries**: Celebrate your relationship milestones
-- **Valentine's Day**: Create a special Valentine's gift
-- **Birthdays**: Surprise your partner with a personalized website
-- **Long Distance**: Share love across the miles
-- **Proposals**: Create a romantic backdrop for your proposal
-- **Just Because**: Show your love any day of the year
-
-## 🌟 Examples
-
-### For Anniversaries
-- Customize messages to reflect your journey together
-- Add specific memories and milestones
-- Include your anniversary date in messages
-
-### For Valentine's Day
-- Use romantic Valentine's themes
-- Add heart-filled messages
-- Create a special Valentine's surprise
-
-### For Long Distance Relationships
-- Include messages about missing each other
-- Add countdown timers to your next meeting
-- Share virtual kisses and love
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch
-3. **Make** your changes
-4. **Test** thoroughly
-5. **Submit** a pull request
-
-### Ideas for Contributions
-- New interactive features
-- Additional customization options
-- New themes and color schemes
-- Performance improvements
-- Mobile optimizations
-- Accessibility improvements
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 💝 Support
-
-If you love this project and want to support it:
-- ⭐ Star the repository
-- 🐛 Report bugs
-- 💡 Suggest new features
-- 📢 Share with others
-
-## 🎉 Acknowledgments
-
-- Inspired by love and romance
-- Built with modern web technologies
-- Designed for couples everywhere
-- Made with ❤️ for the community
-
-## 📞 Contact
-
-Have questions or suggestions? We'd love to hear from you!
-
-- **GitHub Issues**: [Report bugs or request features](https://github.com/yourusername/love-website-generator/issues)
-- **Discussions**: [Join the conversation](https://github.com/yourusername/love-website-generator/discussions)
-
----
-
-**Made with 💕 for couples everywhere**
-
-*Spread the love and share this project with others who might enjoy it!*

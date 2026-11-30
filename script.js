@@ -1,424 +1,489 @@
-// Love Website JavaScript
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // Apply configuration
+// Interactive Script for Soud & Aaliyah's Love Website
+document.addEventListener("DOMContentLoaded", () => {
+    const cfg = window.CONFIG || {};
+
+    // 1. Apply config text & photo sources safely
+    function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el && typeof value === "string") {
+            el.textContent = value;
+        }
+    }
+
+    function bindPhotoFrame(frameEl, imgEl, src, alt, placeholderLabel) {
+        if (!frameEl || !imgEl) return;
+
+        const labelEl = frameEl.querySelector(".placeholder-title");
+        if (labelEl && placeholderLabel) {
+            labelEl.textContent = placeholderLabel;
+        }
+
+        if (!src) {
+            frameEl.classList.add("awaiting-photo");
+            frameEl.classList.remove("has-photo");
+            return;
+        }
+
+        imgEl.alt = alt || "";
+        imgEl.onload = () => {
+            frameEl.classList.add("has-photo");
+            frameEl.classList.remove("awaiting-photo");
+        };
+        imgEl.onerror = () => {
+            frameEl.classList.add("awaiting-photo");
+            frameEl.classList.remove("has-photo");
+        };
+        imgEl.src = src;
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+            frameEl.classList.add("has-photo");
+            frameEl.classList.remove("awaiting-photo");
+        }
+    }
+
     function applyConfig() {
-        if (window.CONFIG) {
-            // Update subtitle
-            const subtitle = document.getElementById('subtitle');
-            if (subtitle) {
-                subtitle.textContent = `${CONFIG.partnerName}, ${CONFIG.messages.subtitle}`;
-            }
-            
-            // Update partner name and description
-            const partnerName = document.getElementById('partnerName');
-            if (partnerName) {
-                partnerName.textContent = `${CONFIG.partnerName} 💕`;
-            }
-            
-            const partnerDescription = document.getElementById('partnerDescription');
-            if (partnerDescription) {
-                partnerDescription.textContent = CONFIG.characters.partner;
-            }
-            
-            // Update your name and description
-            const yourName = document.getElementById('yourName');
-            if (yourName) {
-                yourName.textContent = `${CONFIG.yourName} 💙`;
-            }
-            
-            const yourDescription = document.getElementById('yourDescription');
-            if (yourDescription) {
-                yourDescription.textContent = CONFIG.characters.you;
-            }
-            
-            // Update love note
-            const loveNoteText = document.getElementById('loveNoteText');
-            if (loveNoteText) {
-                loveNoteText.textContent = `${CONFIG.partnerName}, ${CONFIG.messages.loveNote}`;
-            }
-            
-            // Update memory descriptions
-            const memoryLateNight = document.getElementById('memoryLateNight');
-            if (memoryLateNight) {
-                memoryLateNight.textContent = CONFIG.memories.lateNight;
-            }
-            
-            const memoryFirstMeeting = document.getElementById('memoryFirstMeeting');
-            if (memoryFirstMeeting) {
-                memoryFirstMeeting.textContent = CONFIG.memories.firstMeeting;
-            }
-            
-            const memoryCare = document.getElementById('memoryCare');
-            if (memoryCare) {
-                memoryCare.textContent = CONFIG.memories.care;
-            }
-            
-            // Update special message
-            const specialMessageTitle = document.getElementById('specialMessageTitle');
-            if (specialMessageTitle) {
-                specialMessageTitle.textContent = `To My Dearest ${CONFIG.partnerName}`;
-            }
-            
-            const specialMessage1 = document.getElementById('specialMessage1');
-            if (specialMessage1) {
-                specialMessage1.textContent = CONFIG.messages.specialMessage;
-            }
-            
-            const specialMessage2 = document.getElementById('specialMessage2');
-            if (specialMessage2) {
-                specialMessage2.textContent = CONFIG.messages.specialMessage2;
-            }
-            
-            const signature = document.getElementById('signature');
-            if (signature) {
-                signature.textContent = CONFIG.messages.signature;
-            }
+        if (cfg.pageTitle) {
+            document.title = cfg.pageTitle;
         }
-    }
-    
-    // Apply config on load
-    applyConfig();
-    
-    // Create floating hearts
-    function createHearts() {
-        const heartsContainer = document.querySelector('.hearts-container');
-        const heartSymbols = ['💕', '💖', '💗', '💘', '💝', '💞', '💟', '💌', '💋', '❤️'];
-        
-        for (let i = 0; i < 15; i++) {
-            const heart = document.createElement('div');
-            heart.className = 'heart';
-            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-            heart.style.left = Math.random() * 100 + '%';
-            heart.style.top = Math.random() * 100 + '%';
-            heart.style.animationDelay = Math.random() * 6 + 's';
-            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
-            heartsContainer.appendChild(heart);
-        }
-    }
 
-    // Music Control
-    const musicToggle = document.getElementById('musicToggle');
-    const bgMusic = document.getElementById('bgMusic');
-    let isPlaying = false;
+        setText("coupleLabel", cfg.coupleLabel || `${cfg.yourName} & ${cfg.partnerName}`);
+        setText("heroEyebrow", cfg.hero?.eyebrow);
+        setText("heroTitle", cfg.hero?.title || `For ${cfg.partnerName}`);
+        setText("heroSubtitle", cfg.hero?.subtitle);
+        setText("heroCta", cfg.hero?.ctaText);
+        setText("heroPhotoCaption", cfg.photos?.hero?.caption);
 
-    musicToggle.addEventListener('click', function() {
-        if (isPlaying) {
-            bgMusic.pause();
-            musicToggle.textContent = '🎵';
-            isPlaying = false;
-        } else {
-            bgMusic.play().then(() => {
-                musicToggle.textContent = '🔊';
-                isPlaying = true;
-            }).catch(() => {
-                musicToggle.textContent = '❌';
-                console.log('Music could not be played');
+        setText("partnerName", `${cfg.partnerName || "Aaliyah"} 💕`);
+        setText("partnerDescription", cfg.characters?.partnerRole);
+        setText("yourName", `${cfg.yourName || "Soud"} ❤️`);
+        setText("yourDescription", cfg.characters?.youRole);
+
+        setText("loveMeterTitle", cfg.loveMeter?.title);
+        setText("loveMeterValue", cfg.loveMeter?.value);
+        setText("loveMeterCaption", cfg.loveMeter?.caption);
+
+        setText("kissTitle", cfg.kissCounter?.title);
+        setText("kissButton", cfg.kissCounter?.buttonText);
+
+        setText("letterSectionTitle", cfg.loveLetter?.sectionTitle);
+        setText("envelopeLabel", cfg.loveLetter?.envelopeLabel);
+        setText("letterGreeting", cfg.loveLetter?.greeting);
+        setText("letterClosing", cfg.loveLetter?.closing);
+        setText("letterSignature", cfg.loveLetter?.signature || cfg.yourName);
+
+        setText(
+            "footerText",
+            `Made with all my love for ${cfg.partnerName || "Aaliyah"} ❤️ — ${cfg.yourName || "Soud"}`
+        );
+
+        // Bind hero and portrait photos
+        bindPhotoFrame(
+            document.querySelector('[data-photo-key="hero"]'),
+            document.getElementById("heroPhoto"),
+            cfg.photos?.hero?.src,
+            cfg.photos?.hero?.alt,
+            cfg.photos?.hero?.placeholderLabel
+        );
+        bindPhotoFrame(
+            document.querySelector('[data-photo-key="partner"]'),
+            document.getElementById("partnerPhoto"),
+            cfg.photos?.partner?.src,
+            cfg.photos?.partner?.alt,
+            cfg.photos?.partner?.placeholderLabel
+        );
+        bindPhotoFrame(
+            document.querySelector('[data-photo-key="you"]'),
+            document.getElementById("youPhoto"),
+            cfg.photos?.you?.src,
+            cfg.photos?.you?.alt,
+            cfg.photos?.you?.placeholderLabel
+        );
+
+        // Render memories
+        renderMemories(cfg.memories || []);
+
+        // Render reasons
+        renderReasons(cfg.reasons || []);
+
+        // Render letter paragraphs
+        const letterBody = document.getElementById("letterBody");
+        if (letterBody && Array.isArray(cfg.loveLetter?.paragraphs)) {
+            letterBody.innerHTML = "";
+            cfg.loveLetter.paragraphs.forEach((text) => {
+                const p = document.createElement("p");
+                p.textContent = text;
+                letterBody.appendChild(p);
             });
         }
-    });
 
-    // Love Note Toggle
-    const loveButton = document.getElementById('loveButton');
-    const loveNote = document.getElementById('loveNote');
-
-    loveButton.addEventListener('click', function() {
-        loveNote.classList.toggle('visible');
-        if (loveNote.classList.contains('visible')) {
-            loveButton.textContent = 'Hide My Love Note 💝';
-            createHeartBurst();
-        } else {
-            loveButton.textContent = 'Click for a surprise 💝';
-        }
-    });
-
-    // Create heart burst effect
-    function createHeartBurst() {
-        const heartsContainer = document.querySelector('.hearts-container');
-        const burstHearts = ['💕', '💖', '💗', '💘', '💝', '💞'];
-        
-        for (let i = 0; i < 10; i++) {
-            const heart = document.createElement('div');
-            heart.className = 'heart';
-            heart.textContent = burstHearts[Math.floor(Math.random() * burstHearts.length)];
-            heart.style.left = (Math.random() * 80 + 10) + '%';
-            heart.style.top = (Math.random() * 80 + 10) + '%';
-            heart.style.animation = 'float 2s ease-out forwards';
-            heart.style.fontSize = '25px';
-            heart.style.zIndex = '1000';
-            heartsContainer.appendChild(heart);
-            
-            setTimeout(() => {
-                heart.remove();
-            }, 2000);
+        // Optional Spotify embed inside letter
+        const spotifyWrap = document.getElementById("spotifyContainer");
+        if (spotifyWrap && cfg.loveLetter?.spotifyEmbedUrl) {
+            const iframe = document.createElement("iframe");
+            iframe.style.borderRadius = "14px";
+            iframe.src = cfg.loveLetter.spotifyEmbedUrl;
+            iframe.width = "100%";
+            iframe.height = "152";
+            iframe.frameBorder = "0";
+            iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+            iframe.loading = "lazy";
+            spotifyWrap.appendChild(iframe);
+            spotifyWrap.hidden = false;
         }
     }
 
-    // Kiss Counter
+    // 2. Render Memories & Lightbox
+    function renderMemories(memories) {
+        const grid = document.getElementById("memoriesGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        memories.forEach((memory, index) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "memory-card";
+
+            const frame = document.createElement("div");
+            frame.className = "photo-frame awaiting-photo";
+
+            const img = document.createElement("img");
+            const placeholder = document.createElement("div");
+            placeholder.className = "photo-placeholder";
+
+            const icon = document.createElement("span");
+            icon.className = "placeholder-icon";
+            icon.textContent = "📷";
+
+            const pTitle = document.createElement("span");
+            pTitle.className = "placeholder-title";
+            pTitle.textContent = memory.title || `Memory ${index + 1}`;
+
+            const pHint = document.createElement("span");
+            pHint.className = "placeholder-hint";
+            pHint.textContent = `Add ${memory.src}`;
+
+            placeholder.append(icon, pTitle, pHint);
+            frame.append(img, placeholder);
+            bindPhotoFrame(frame, img, memory.src, memory.alt || memory.title, memory.title);
+
+            const tag = document.createElement("span");
+            tag.className = "memory-tag";
+            tag.textContent = memory.tag || "Memory";
+
+            const title = document.createElement("h3");
+            title.textContent = memory.title || "";
+
+            const caption = document.createElement("p");
+            caption.textContent = memory.caption || "";
+
+            card.append(frame, tag, title, caption);
+            card.addEventListener("click", () => {
+                openMemoryModal(memory);
+                if (memory.reaction) {
+                    showToast(memory.reaction);
+                }
+                spawnParticles(["✨", "💕", "💖"], 8);
+            });
+
+            grid.appendChild(card);
+        });
+    }
+
+    function renderReasons(reasons) {
+        const grid = document.getElementById("reasonsGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        reasons.forEach((reason) => {
+            const card = document.createElement("div");
+            card.className = "reason-card";
+
+            const icon = document.createElement("div");
+            icon.className = "reason-icon";
+            icon.textContent = reason.icon || "❤️";
+
+            const title = document.createElement("h3");
+            title.textContent = reason.title || "";
+
+            const desc = document.createElement("p");
+            desc.textContent = reason.description || "";
+
+            card.append(icon, title, desc);
+            grid.appendChild(card);
+        });
+    }
+
+    // 3. Relationship Counter (if start date is configured)
+    function initJourneyCounter() {
+        const rawDate = cfg.relationshipStartDate;
+        if (!rawDate) return;
+
+        const start = new Date(rawDate).getTime();
+        if (Number.isNaN(start)) return;
+
+        const container = document.getElementById("journeyContent");
+        setText("journeyTitle", "Counting Every Moment Together");
+        if (!container) return;
+
+        function update() {
+            const diff = Math.max(0, Date.now() - start);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            container.className = "timer-grid";
+            container.innerHTML = "";
+            [
+                [days, "Days"],
+                [hours, "Hours"],
+                [mins, "Minutes"],
+                [secs, "Seconds"]
+            ].forEach(([val, label]) => {
+                const box = document.createElement("div");
+                box.className = "timer-unit";
+
+                const v = document.createElement("span");
+                v.className = "timer-value";
+                v.textContent = String(val);
+
+                const l = document.createElement("span");
+                l.className = "timer-label";
+                l.textContent = label;
+
+                box.append(v, l);
+                container.appendChild(box);
+            });
+        }
+
+        update();
+        setInterval(update, 1000);
+    }
+
+    // 4. Memory Modal Lightbox
+    const modal = document.getElementById("memoryModal");
+    const modalClose = document.getElementById("modalClose");
+
+    function openMemoryModal(memory) {
+        if (!modal) return;
+        const frame = document.getElementById("modalPhotoFrame");
+        const img = document.getElementById("modalImage");
+
+        bindPhotoFrame(frame, img, memory.src, memory.alt || memory.title, memory.title);
+        setText("modalTag", memory.tag || "");
+        setText("modalTitle", memory.title || "");
+        setText("modalCaption", memory.caption || "");
+
+        modal.hidden = false;
+    }
+
+    function closeMemoryModal() {
+        if (modal) modal.hidden = true;
+    }
+
+    modalClose?.addEventListener("click", closeMemoryModal);
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeMemoryModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMemoryModal();
+    });
+
+    // 5. Couple Cards Interactions
+    document.getElementById("partnerCard")?.addEventListener("click", () => {
+        showToast(cfg.characters?.partnerPopup || "You mean everything to me. 💕");
+        spawnParticles(["💕", "🌸", "💖"], 10);
+    });
+
+    document.getElementById("youCard")?.addEventListener("click", () => {
+        showToast(cfg.characters?.youPopup || "Forever grateful for you. ❤️");
+        spawnParticles(["❤️", "✨", "💫"], 10);
+    });
+
+    // 6. Kiss Counter
     let kissCount = 0;
-    const kissButton = document.getElementById('kissButton');
-    const kissCountDisplay = document.getElementById('kissCount');
+    const kissButton = document.getElementById("kissButton");
+    const kissCountEl = document.getElementById("kissCount");
+    const kissEffects = document.querySelector(".kiss-effects");
 
-    kissButton.addEventListener('click', function() {
-        kissCount++;
-        kissCountDisplay.textContent = kissCount;
-        createKissEffect();
-        
-        // Add special messages for certain kiss counts
-        if (window.CONFIG && window.CONFIG.kissMessages) {
-            if (kissCount === 10 && window.CONFIG.kissMessages[10]) {
-                showSpecialMessage(window.CONFIG.kissMessages[10]);
-            } else if (kissCount === 50 && window.CONFIG.kissMessages[50]) {
-                showSpecialMessage(window.CONFIG.kissMessages[50]);
-            } else if (kissCount === 100 && window.CONFIG.kissMessages[100]) {
-                showSpecialMessage(window.CONFIG.kissMessages[100]);
+    kissButton?.addEventListener("click", () => {
+        kissCount += 1;
+        if (kissCountEl) kissCountEl.textContent = String(kissCount);
+
+        if (kissEffects) {
+            const symbols = ["💋", "💕", "💖", "😘"];
+            for (let i = 0; i < 4; i += 1) {
+                const particle = document.createElement("span");
+                particle.className = "kiss-particle";
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = `${15 + Math.random() * 70}%`;
+                particle.style.bottom = "20px";
+                kissEffects.appendChild(particle);
+                setTimeout(() => particle.remove(), 1500);
             }
         }
+
+        const milestone = cfg.kissCounter?.milestones?.[kissCount];
+        if (milestone) {
+            showToast(milestone);
+            spawnParticles(["💋", "💘", "❤️"], 14);
+        }
     });
 
-    // Create kiss effect
-    function createKissEffect() {
-        const kissEffects = document.querySelector('.kiss-effects');
-        const kissSymbols = ['💋', '💕', '💖', '💗', '😘'];
-        
-        for (let i = 0; i < 5; i++) {
-            const kiss = document.createElement('div');
-            kiss.textContent = kissSymbols[Math.floor(Math.random() * kissSymbols.length)];
-            kiss.style.position = 'absolute';
-            kiss.style.left = Math.random() * 100 + '%';
-            kiss.style.top = Math.random() * 100 + '%';
-            kiss.style.fontSize = '30px';
-            kiss.style.animation = 'float 2s ease-out forwards';
-            kiss.style.pointerEvents = 'none';
-            kiss.style.zIndex = '1000';
-            kissEffects.appendChild(kiss);
-            
-            setTimeout(() => {
-                kiss.remove();
-            }, 2000);
+    // 7. Secret Envelope Open
+    const envelopeBtn = document.getElementById("envelopeButton");
+    const secretLetter = document.getElementById("secretLetter");
+
+    envelopeBtn?.addEventListener("click", () => {
+        if (!secretLetter) return;
+        envelopeBtn.hidden = true;
+        envelopeBtn.setAttribute("aria-expanded", "true");
+        secretLetter.hidden = false;
+        spawnParticles(["💌", "❤️", "✨"], 14);
+        setTimeout(() => {
+            secretLetter.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+    });
+
+    // 8. Theme Toggle (Daylight / Candlelight)
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle?.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("candlelight");
+        themeToggle.textContent = isDark ? "☀️" : "🌙";
+        showToast(isDark ? "Candlelight mode on 🕯️" : "Daylight blush mode on 🌸");
+    });
+
+    // 9. Music Toggle (Custom MP3 with gentle Web Audio fallback)
+    const musicToggle = document.getElementById("musicToggle");
+    const bgMusic = document.getElementById("bgMusic");
+    let isPlaying = false;
+    let audioCtx = null;
+    let chimeTimer = null;
+
+    function playNote(freq, duration = 1.6) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+    }
+
+    function startAmbientChime() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        // Warm romantic arpeggio notes (Fmaj7 - Cmaj7)
+        const notes = [349.23, 440.0, 523.25, 659.25, 523.25, 440.0, 392.0, 493.88, 587.33, 659.25];
+        let step = 0;
+
+        playNote(notes[0]);
+        chimeTimer = setInterval(() => {
+            step = (step + 1) % notes.length;
+            playNote(notes[step]);
+        }, 700);
+        return true;
+    }
+
+    function stopAmbientChime() {
+        if (chimeTimer) {
+            clearInterval(chimeTimer);
+            chimeTimer = null;
         }
     }
 
-    // Show special message
-    function showSpecialMessage(message) {
-        const messageDiv = document.createElement('div');
-        messageDiv.textContent = message;
-        messageDiv.style.position = 'fixed';
-        messageDiv.style.top = '50%';
-        messageDiv.style.left = '50%';
-        messageDiv.style.transform = 'translate(-50%, -50%)';
-        messageDiv.style.background = 'linear-gradient(135deg, #FF69B4, #FF1493)';
-        messageDiv.style.color = 'white';
-        messageDiv.style.padding = '1rem 2rem';
-        messageDiv.style.borderRadius = '2rem';
-        messageDiv.style.fontFamily = 'Great Vibes, cursive';
-        messageDiv.style.fontSize = '1.5rem';
-        messageDiv.style.fontWeight = '600';
-        messageDiv.style.boxShadow = '0 10px 30px rgba(255, 105, 180, 0.4)';
-        messageDiv.style.zIndex = '10000';
-        messageDiv.style.animation = 'glow 2s ease-in-out infinite alternate';
-        document.body.appendChild(messageDiv);
-        
-        setTimeout(() => {
-            messageDiv.remove();
-        }, 3000);
-    }
+    musicToggle?.addEventListener("click", async () => {
+        if (isPlaying) {
+            bgMusic?.pause();
+            stopAmbientChime();
+            isPlaying = false;
+            musicToggle.textContent = "🎵";
+            musicToggle.classList.remove("active");
+            return;
+        }
 
-    // Memory Gallery Interactions
-    const memoryCards = document.querySelectorAll('.memory-card');
-    
-    memoryCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const memoryType = this.dataset.memory;
-            createMemoryEffect(memoryType);
-            this.style.transform = 'scale(1.05)';
-            setTimeout(() => {
-                this.style.transform = 'scale(1)';
-            }, 200);
-        });
-    });
-
-    // Create memory effects
-    function createMemoryEffect(type) {
-        if (window.CONFIG && window.CONFIG.memoryMessages) {
-            switch(type) {
-                case 'late-night':
-                    createStars();
-                    showMemoryMessage(window.CONFIG.memoryMessages.lateNight || "Those late nights talking with you are my favorite memories 🌙✨");
-                    break;
-                case 'first-meeting':
-                    createSparkles();
-                    showMemoryMessage(window.CONFIG.memoryMessages.firstMeeting || "Quety, u r my peace and every moment with u feels like i wanna spend my whole life w u 💫💕");
-                    break;
-                case 'care':
-                    createHeartRain();
-                    showMemoryMessage(window.CONFIG.memoryMessages.care || "Quety, u can never be replaced and u hold a position so strong in my life 💕");
-                    break;
+        let started = false;
+        if (bgMusic && cfg.music?.localSrc) {
+            try {
+                if (!bgMusic.src) bgMusic.src = cfg.music.localSrc;
+                await bgMusic.play();
+                started = true;
+            } catch {
+                started = false;
             }
         }
-    }
 
-    // Create starry night effect
-    function createStars() {
-        const heartsContainer = document.querySelector('.hearts-container');
-        
-        for (let i = 0; i < 20; i++) {
-            const star = document.createElement('div');
-            star.textContent = '✨';
-            star.style.position = 'absolute';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            star.style.fontSize = '20px';
-            star.style.animation = 'float 3s ease-in-out infinite';
-            star.style.animationDelay = Math.random() * 3 + 's';
-            star.style.pointerEvents = 'none';
-            heartsContainer.appendChild(star);
-            
-            setTimeout(() => {
-                star.remove();
-            }, 5000);
+        if (!started && cfg.music?.useAmbientFallback !== false) {
+            started = startAmbientChime();
         }
-    }
 
-    // Create sparkle effect
-    function createSparkles() {
-        const heartsContainer = document.querySelector('.hearts-container');
-        const sparkles = ['✨', '⭐', '💫', '🌟'];
-        
-        for (let i = 0; i < 15; i++) {
-            const sparkle = document.createElement('div');
-            sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-            sparkle.style.position = 'absolute';
-            sparkle.style.left = Math.random() * 100 + '%';
-            sparkle.style.top = Math.random() * 100 + '%';
-            sparkle.style.fontSize = '25px';
-            sparkle.style.animation = 'float 2s ease-out forwards';
-            sparkle.style.pointerEvents = 'none';
-            heartsContainer.appendChild(sparkle);
-            
-            setTimeout(() => {
-                sparkle.remove();
-            }, 2000);
+        if (started) {
+            isPlaying = true;
+            musicToggle.textContent = "🔊";
+            musicToggle.classList.add("active");
+            showToast("Playing a little melody for you 🎶");
         }
-    }
-
-    // Create heart rain effect
-    function createHeartRain() {
-        const heartsContainer = document.querySelector('.hearts-container');
-        const hearts = ['💕', '💖', '💗', '💘', '💝', '💞'];
-        
-        for (let i = 0; i < 25; i++) {
-            setTimeout(() => {
-                const heart = document.createElement('div');
-                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.position = 'absolute';
-                heart.style.left = Math.random() * 100 + '%';
-                heart.style.top = '-50px';
-                heart.style.fontSize = '20px';
-                heart.style.animation = 'rainDown 3s linear forwards';
-                heart.style.pointerEvents = 'none';
-                heartsContainer.appendChild(heart);
-                
-                setTimeout(() => {
-                    heart.remove();
-                }, 3000);
-            }, i * 100);
-        }
-    }
-
-    // Add rain animation
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes rainDown {
-            to {
-                transform: translateY(calc(100vh + 50px));
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
-
-    // Show memory message
-    function showMemoryMessage(message) {
-        const messageDiv = document.createElement('div');
-        messageDiv.textContent = message;
-        messageDiv.style.position = 'fixed';
-        messageDiv.style.top = '20%';
-        messageDiv.style.left = '50%';
-        messageDiv.style.transform = 'translate(-50%, -50%)';
-        messageDiv.style.background = 'rgba(255, 255, 255, 0.95)';
-        messageDiv.style.color = '#FF1493';
-        messageDiv.style.padding = '1.5rem 2rem';
-        messageDiv.style.borderRadius = '1rem';
-        messageDiv.style.fontFamily = 'Cormorant Garamond, serif';
-        messageDiv.style.fontSize = '1.3rem';
-        messageDiv.style.fontWeight = '600';
-        messageDiv.style.boxShadow = '0 10px 30px rgba(255, 105, 180, 0.3)';
-        messageDiv.style.zIndex = '10000';
-        messageDiv.style.textAlign = 'center';
-        messageDiv.style.maxWidth = '90%';
-        messageDiv.style.backdropFilter = 'blur(10px)';
-        document.body.appendChild(messageDiv);
-        
-        setTimeout(() => {
-            messageDiv.style.opacity = '0';
-            messageDiv.style.transform = 'translate(-50%, -50%) scale(0.8)';
-            setTimeout(() => {
-                messageDiv.remove();
-            }, 500);
-        }, 3000);
-    }
-
-    // Character interactions
-    const partnerCharacter = document.getElementById('partner');
-    const youCharacter = document.getElementById('you');
-
-    if (partnerCharacter) {
-        partnerCharacter.addEventListener('click', function() {
-            const message = window.CONFIG && window.CONFIG.characterMessages && window.CONFIG.characterMessages.partner 
-                ? `${window.CONFIG.partnerName}, ${window.CONFIG.characterMessages.partner}`
-                : "You're the most beautiful person in the world! 💕";
-            showSpecialMessage(message);
-            createHeartBurst();
-        });
-    }
-
-    if (youCharacter) {
-        youCharacter.addEventListener('click', function() {
-            const message = window.CONFIG && window.CONFIG.characterMessages && window.CONFIG.characterMessages.you 
-                ? window.CONFIG.characterMessages.you
-                : "I'm so lucky to have you in my life! 💖";
-            showSpecialMessage(message);
-            createSparkles();
-        });
-    }
-
-    // Initialize
-    createHearts();
-    
-    // Add some initial animations
-    setTimeout(() => {
-        document.querySelector('.main-title').style.animation = 'glow 2s ease-in-out infinite alternate';
-    }, 1000);
-
-    // Auto-create some floating hearts periodically
-    setInterval(() => {
-        if (Math.random() > 0.7) {
-            createHearts();
-        }
-    }, 10000);
-
-    // Add smooth scrolling to sections
-    document.querySelectorAll('section').forEach(section => {
-        section.style.scrollMarginTop = '2rem';
     });
 
-    // Add loading animation
-    window.addEventListener('load', function() {
-        document.body.style.opacity = '0';
-        document.body.style.transition = 'opacity 0.5s ease';
-        setTimeout(() => {
-            document.body.style.opacity = '1';
-        }, 100);
-    });
+    // 10. Toast & Floating Hearts Helpers
+    let toastTimer = null;
+    const toastEl = document.getElementById("loveToast");
+
+    function showToast(message) {
+        if (!toastEl || !message) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toastEl.classList.remove("show");
+        }, 3200);
+    }
+
+    function spawnParticles(symbols, count) {
+        const container = document.querySelector(".hearts-container");
+        if (!container) return;
+
+        for (let i = 0; i < count; i += 1) {
+            const el = document.createElement("span");
+            el.className = "floating-heart";
+            el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = `${Math.random() * 100}%`;
+            el.style.fontSize = `${14 + Math.random() * 14}px`;
+            el.style.animationDuration = `${4 + Math.random() * 4}s`;
+            el.style.animationDelay = `${Math.random() * 0.4}s`;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+    }
+
+    function createAmbientHearts() {
+        const container = document.querySelector(".hearts-container");
+        if (!container) return;
+        const symbols = ["💕", "❤️", "✨", "🌸"];
+        for (let i = 0; i < 14; i += 1) {
+            const heart = document.createElement("span");
+            heart.className = "floating-heart";
+            heart.textContent = symbols[i % symbols.length];
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.fontSize = `${12 + Math.random() * 12}px`;
+            heart.style.animationDuration = `${12 + Math.random() * 10}s`;
+            heart.style.animationDelay = `${Math.random() * 8}s`;
+            container.appendChild(heart);
+        }
+    }
+
+    applyConfig();
+    initJourneyCounter();
+    createAmbientHearts();
 });
