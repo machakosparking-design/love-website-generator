@@ -404,88 +404,150 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(isDark ? "Candlelight mode on 🕯️" : "Daylight blush mode on 🌸");
     });
 
-    // 9. Music Toggle (Custom MP3 with gentle Web Audio fallback)
+    // 9. Music Playback: Sasa Hivi Refix (feat. Nandy)
     const musicToggle = document.getElementById("musicToggle");
+    const songPlayButton = document.getElementById("songPlayButton");
     const bgMusic = document.getElementById("bgMusic");
+    const songYoutubeWrap = document.getElementById("songYoutubeWrap");
+
     let isPlaying = false;
-    let audioCtx = null;
-    let chimeTimer = null;
+    let activeEngine = null; // "audio" | "youtube"
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytFailed = false;
 
-    function playNote(freq, duration = 1.6) {
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-
-        const now = audioCtx.currentTime;
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + duration);
-    }
-
-    function startAmbientChime() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return false;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        // Warm romantic arpeggio notes (Fmaj7 - Cmaj7)
-        const notes = [349.23, 440.0, 523.25, 659.25, 523.25, 440.0, 392.0, 493.88, 587.33, 659.25];
-        let step = 0;
-
-        playNote(notes[0]);
-        chimeTimer = setInterval(() => {
-            step = (step + 1) % notes.length;
-            playNote(notes[step]);
-        }, 700);
-        return true;
-    }
-
-    function stopAmbientChime() {
-        if (chimeTimer) {
-            clearInterval(chimeTimer);
-            chimeTimer = null;
+    function syncPlayUI(playing) {
+        isPlaying = playing;
+        if (musicToggle) {
+            musicToggle.textContent = playing ? "🔊" : "🎵";
+            musicToggle.classList.toggle("active", playing);
+        }
+        if (songPlayButton) {
+            songPlayButton.textContent = playing
+                ? "Pause Sasa Hivi Refix ⏸️"
+                : "Play Sasa Hivi Refix 🎵";
         }
     }
 
-    musicToggle?.addEventListener("click", async () => {
-        if (isPlaying) {
-            bgMusic?.pause();
-            stopAmbientChime();
-            isPlaying = false;
-            musicToggle.textContent = "🎵";
-            musicToggle.classList.remove("active");
+    // Initialize full-track YouTube IFrame Player when running over http/https
+    function initYoutubePlayer() {
+        const videoId = cfg.music?.youtubeVideoId;
+        if (!videoId || window.location.protocol === "file:" || !document.getElementById("ytPlayer")) {
             return;
         }
 
-        let started = false;
-        if (bgMusic && cfg.music?.localSrc) {
-            try {
-                if (!bgMusic.src) bgMusic.src = cfg.music.localSrc;
-                await bgMusic.play();
-                started = true;
-            } catch {
-                started = false;
+        window.onYouTubeIframeAPIReady = () => {
+            if (!window.YT || !window.YT.Player) return;
+            ytPlayer = new window.YT.Player("ytPlayer", {
+                height: "220",
+                width: "100%",
+                videoId,
+                playerVars: {
+                    rel: 0,
+                    modestbranding: 1,
+                    playsinline: 1
+                },
+                events: {
+                    onReady: () => {
+                        ytReady = true;
+                        if (songYoutubeWrap) songYoutubeWrap.hidden = false;
+                        const sp = document.getElementById("songSpotifyContainer");
+                        if (sp) sp.hidden = true;
+                    },
+                    onStateChange: (event) => {
+                        if (!window.YT || !window.YT.PlayerState) return;
+                        if (event.data === window.YT.PlayerState.PLAYING) {
+                            activeEngine = "youtube";
+                            bgMusic?.pause();
+                            syncPlayUI(true);
+                        } else if (event.data === window.YT.PlayerState.PAUSED) {
+                            if (activeEngine === "youtube") syncPlayUI(false);
+                        } else if (event.data === window.YT.PlayerState.ENDED) {
+                            // Loop the song smoothly
+                            ytPlayer?.playVideo();
+                        }
+                    },
+                    onError: () => {
+                        ytFailed = true;
+                        if (songYoutubeWrap) songYoutubeWrap.hidden = true;
+                        const sp = document.getElementById("songSpotifyContainer");
+                        if (sp && sp.children.length > 0) sp.hidden = false;
+                        if (activeEngine === "youtube") {
+                            activeEngine = null;
+                            playAudioFallback(true);
+                        }
+                    }
+                }
+            });
+        };
+
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        document.head.appendChild(tag);
+    }
+
+    function playAudioFallback(showNotice) {
+        const audioSrc = cfg.music?.localSrc || cfg.music?.streamSrc;
+        if (!bgMusic || !audioSrc) return false;
+
+        if (bgMusic.getAttribute("src") !== audioSrc) {
+            bgMusic.src = audioSrc;
+        }
+
+        const playPromise = bgMusic.play();
+        if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+                .then(() => {
+                    activeEngine = "audio";
+                    syncPlayUI(true);
+                    if (showNotice) {
+                        showToast(`Playing ${cfg.music?.trackLabel || "Our Song"} 🎶`);
+                    }
+                })
+                .catch(() => {
+                    syncPlayUI(false);
+                    showToast("Tap Play on the song player below to listen 🎶");
+                });
+        } else {
+            activeEngine = "audio";
+            syncPlayUI(true);
+        }
+        return true;
+    }
+
+    function toggleSongPlayback() {
+        if (isPlaying) {
+            if (activeEngine === "youtube" && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+                ytPlayer.pauseVideo();
             }
+            bgMusic?.pause();
+            syncPlayUI(false);
+            return;
         }
 
-        if (!started && cfg.music?.useAmbientFallback !== false) {
-            started = startAmbientChime();
+        // Priority 1: custom local file if user configured one
+        if (cfg.music?.localSrc) {
+            playAudioFallback(true);
+            return;
         }
 
-        if (started) {
-            isPlaying = true;
-            musicToggle.textContent = "🔊";
-            musicToggle.classList.add("active");
-            showToast("Playing a little melody for you 🎶");
+        // Priority 2: full-length YouTube player when available over http/https
+        if (ytReady && !ytFailed && ytPlayer && typeof ytPlayer.playVideo === "function") {
+            activeEngine = "youtube";
+            ytPlayer.playVideo();
+            syncPlayUI(true);
+            showToast(`Playing ${cfg.music?.trackLabel || "Our Song"} 🎶`);
+            return;
         }
-    });
+
+        // Priority 3: direct audio stream (works everywhere including file://)
+        playAudioFallback(true);
+    }
+
+    musicToggle?.addEventListener("click", toggleSongPlayback);
+    songPlayButton?.addEventListener("click", toggleSongPlayback);
+    initYoutubePlayer();
 
     // 10. Toast & Floating Hearts Helpers
     let toastTimer = null;

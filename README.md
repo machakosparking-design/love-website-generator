@@ -12,7 +12,7 @@ A personalized romantic website built for **Aliyaah** from **Soud**, on the `mai
 - **Memory Gallery + Lightbox**: 4 interactive photo memory cards with full-screen modal view
 - **Why I Love You**: Personalized love reasons grid
 - **Interactive Love Meter & Virtual Kisses**: Animated `∞%` love meter and milestone kiss counter
-- **Our Song**: Embedded Spotify player and YouTube link for *Sasa Hivi Refix (feat. Nandy)* by V-Be (Vijana Barubaru) feat. Nandy
+- **Our Song**: Direct play/pause control (top music button and song section) for *Sasa Hivi Refix (feat. Nandy)* by V-Be (Vijana Barubaru) feat. Nandy, with full-track YouTube playback, direct audio stream fallback, and Spotify/YouTube links
 - **Sealed Love Letter**: Clickable wax-seal envelope revealing a heartfelt letter
 
 ## Photos

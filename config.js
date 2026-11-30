@@ -170,11 +170,15 @@ const CONFIG = {
         spotifyEmbedUrl: ""
     },
 
-    // Background Music Button
+    // Background Music Button (plays Sasa Hivi Refix instead of synthetic ambient melody)
     music: {
-        // Optional: Add your MP3 at audio/our-song.mp3 and set localSrc to "audio/our-song.mp3"
+        // Optional: Add your own MP3 at audio/our-song.mp3 and set localSrc to "audio/our-song.mp3"
         localSrc: "",
-        useAmbientFallback: true
+        // Full-track YouTube player ID for Sasa Hivi Refix (used on http/https)
+        youtubeVideoId: "XiZl3hxS-G8",
+        // Direct audio stream fallback for Sasa Hivi Refix (works everywhere including file://)
+        streamSrc: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/9a/a9/ee/9aa9ee3f-1e8d-acc3-f061-933e5fab3438/mzaf_2323645422711525182.plus.aac.p.m4a",
+        trackLabel: "Sasa Hivi Refix (feat. Nandy)"
     }
 };
 

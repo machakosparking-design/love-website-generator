@@ -30,10 +30,10 @@
                 title="Our Song: Sasa Hivi Refix">🎶</a>
             <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle evening theme"
                 title="Switch Day / Candlelight mode">🌙</button>
-            <button id="musicToggle" class="icon-btn" type="button" aria-label="Toggle ambient melody"
-                title="Play / Pause Ambient Melody">🎵</button>
+            <button id="musicToggle" class="icon-btn" type="button" aria-label="Play or pause Sasa Hivi Refix"
+                title="Play / Pause Sasa Hivi Refix (feat. Nandy)">🎵</button>
         </div>
-        <audio id="bgMusic" loop preload="none"></audio>
+        <audio id="bgMusic" loop preload="auto"></audio>
     </header>
 
     <main>
@@ -228,11 +228,16 @@
                         <p class="song-note" id="songNote">Every time this song plays, it feels like us.</p>
                     </div>
 
+                    <div id="songYoutubeWrap" class="song-embed-wrap" hidden>
+                        <div id="ytPlayer"></div>
+                    </div>
+
                     <div id="songSpotifyContainer" class="song-embed-wrap" hidden></div>
 
                     <div class="song-links">
+                        <button id="songPlayButton" type="button" class="primary-btn">Play Sasa Hivi Refix 🎵</button>
                         <a id="songSpotifyLink" href="https://open.spotify.com/track/265ao57OUk6lvIMRp3CoF6"
-                            target="_blank" rel="noopener noreferrer" class="primary-btn">Open in Spotify</a>
+                            target="_blank" rel="noopener noreferrer" class="ghost-btn">Open in Spotify</a>
                         <a id="songYoutubeLink" href="https://www.youtube.com/watch?v=XiZl3hxS-G8"
                             target="_blank" rel="noopener noreferrer" class="ghost-btn">Play on YouTube</a>
                     </div>
